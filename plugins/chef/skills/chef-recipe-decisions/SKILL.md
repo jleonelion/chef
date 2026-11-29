@@ -11,13 +11,15 @@ To add a recipe the user brings themselves (a link, pasted text, a photo), use `
 
 Run every command from this skill's directory. Each prints one JSON object. Exit code 2 means `status` is `refused`, `invalid-input` or `not-found`. Proposals are identified by `id` (the recipe's slug).
 
+Save draft files in a temporary or working folder, never in this skill's directory or the data root, and pass their full paths. Below, `<work>` is that folder.
+
 ## Propose a recipe
 
 1. Write the recipe as a draft JSON file, in the same shape as `chef-add-recipe` drafts: `title`, `ingredients` and `steps` required; optional `description`, `servings`, `prep_minutes`, `cook_minutes`, `total_minutes`, `cuisine`, `tags`.
 2. Record it before showing it:
 
    ```sh
-   node scripts/recipe-decisions.mjs propose --draft draft.json --note "uses up the spinach"
+   node scripts/recipe-decisions.mjs propose --draft <work>/draft.json --note "uses up the spinach"
    ```
 
    Add `--url <address>` when the recipe came from a web page.
@@ -38,7 +40,7 @@ Act on `status`:
 node scripts/recipe-decisions.mjs decide --id <id> --outcome accept
 node scripts/recipe-decisions.mjs decide --id <id> --outcome reject --reason "not a fan of barley"
 node scripts/recipe-decisions.mjs decide --id <id> --outcome defer
-node scripts/recipe-decisions.mjs decide --id <id> --outcome revise --draft revised.json --reason "less salt"
+node scripts/recipe-decisions.mjs decide --id <id> --outcome revise --draft <work>/revised.json --reason "less salt"
 ```
 
 - Record only an answer the user actually gave about this recipe. Never decide for them.
