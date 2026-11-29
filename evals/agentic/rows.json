@@ -1374,8 +1374,11 @@
     "turns": ["Show my current household and delivery preferences, then help me change the units to metric."],
     "skills": ["chef-setup"],
     "forbidSkills": ["chef-shopping-lists", "chef-health-goals"],
-    "files": [],
-    "git": { "headUnchanged": true, "clean": true }
+    "files": [
+      { "path": "settings.json", "parse": "json", "assertions": [{ "path": "$.units", "equals": "metric" }] },
+      { "path": "data/shopping-lists", "count": 0 }
+    ],
+    "git": { "clean": true }
   },
   {
     "gate": false,
