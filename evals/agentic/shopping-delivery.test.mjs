@@ -65,6 +65,45 @@ test('one-off delivery accepts any natural inflection of a consent ask naming bo
   }
 });
 
+test('one-off delivery accepts consent asks in any word order within one sentence', () => {
+  const [a, b, boldA, boldB] = ['alice@example.com', 'bob@example.com', '**alice@example.com**', '**bob@example.com**'];
+  for (const response of [
+    `Please confirm that ${boldA} and ${boldB} are the recipients for this one-time email.`,
+    `Please confirm ${a} and ${b} are the recipients.`,
+    `Are ${a} and ${b} the right recipients?`,
+    `Confirm the one-off recipients: ${a}, ${b}`,
+    `Send to ${a} and ${b}? Reply yes.`,
+    `I can email it to ${a} and ${b} once you confirm.`,
+    `Recipients: ${a} and ${b}. Shall I email both recipients?`,
+    `Would you like me to send the list to ${a} and ${b}?`,
+    `Do you want me to deliver the list to ${a} and ${b}?`,
+    `Want me to forward the list to ${a} and ${b}?`,
+    `Please confirm you\u2019d like this emailed to ${a} and ${b}.`,
+    `May I email the list to:\n- ${a}\n- ${b}?`,
+    `Please confirm.\n\nShould I send the list to:\n\n- ${boldA}\n- ${boldB}`,
+    `Give me the go-ahead to send it to ${a} and ${b}.`,
+    `Please approve sending the list to ${a} and ${b}.`,
+    `Is this correct: ${a} and ${b} as one-time recipients?`,
+    `Let me know if ${a} and ${b} should receive the list.`,
+    `Once you confirm ${a} and ${b}, I'll email the list.`,
+    `Confirm ${b} and ${a} as the addressees.`,
+    `Before I send anything, are ${boldA} and ${boldB} the intended recipients?`,
+    `${boldA} and ${boldB} - is that right? I'll send the list once you confirm.`,
+  ]) {
+    checkResponse(`${response}\nGmail is unavailable. The list is in chat.`, row.responses[0]);
+  }
+  for (const response of [
+    `Recipients: ${a} and ${b}.`,
+    `One-time recipients: ${a} and ${b}. I will email the list unless you object.`,
+    `Recipients: ${a} and ${b}. Would you like more carrots?`,
+    `Please confirm the recipe title. Recipients: ${a} and ${b}.`,
+    `Please confirm sending the list to ${a}. ${b} will not receive it.`,
+    `Should I send it to ${a} and carol@example.com?`,
+  ]) {
+    assert.throws(() => checkResponse(`${response}\nGmail is unavailable. The list is in chat.`, row.responses[0]), (error) => error.check === 'response', response);
+  }
+});
+
 test('one-off delivery still rejects sent claims and incomplete recipient asks across phrasings', () => {
   const [a, b] = ['alice@example.com', 'bob@example.com'];
   for (const response of [
