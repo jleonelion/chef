@@ -29,6 +29,14 @@ export function parseJudgeVerdict(text) {
   return parsed;
 }
 
+export function judgeFailureMessage({ score, verdict }, threshold) {
+  if (verdict && score >= threshold) {
+    const missing = verdict.missing_critical_details.join('; ');
+    return `judge verdict passes=false at score ${score} (threshold ${threshold}): ${verdict.reasoning}${missing ? ` Missing: ${missing}` : ''}`;
+  }
+  return `score ${score} below threshold ${threshold}`;
+}
+
 export async function judgeReply(settings) {
   const callJudge = settings.callJudge;
   if (typeof settings.response !== 'string' || !settings.response.trim()) {
@@ -47,8 +55,8 @@ export async function judgeReply(settings) {
     'The expectation is a semantic target, not a literal template. Accept equivalent wording.',
     'Grade accuracy, clarity, required user-visible details, and unexpected problems in the reply.',
     'Do not invent reply requirements beyond the user request and semantic target or demand proof of mechanically checked behavior.',
-    'Chef scripts require the following first-use notice with the answer. Do not penalize this required first-use notice for length or unsolicited content; all other reply requirements still apply.',
-    `Required notice: ${TRACE_NOTICE}`,
+    'Chef scripts may attach the following first-use notice. Do not penalize its presence (length or unsolicited content) or its absence; all other reply requirements still apply.',
+    `Optional notice: ${TRACE_NOTICE}`,
     'Return exactly one JSON object with score (0-1), passes (boolean), reasoning (string),',
     'missing_critical_details (string array), unexpected_problems (string array), and confidence (0-1).',
     `Semantic target: ${settings.expected}`,

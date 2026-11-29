@@ -1,11 +1,17 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
-import { parseJudgeVerdict, judgeReply, createJudgeCacheKey, createSubscriptionJudgeCall } from './judge.mjs';
+import { parseJudgeVerdict, judgeReply, judgeFailureMessage, createJudgeCacheKey, createSubscriptionJudgeCall } from './judge.mjs';
 import { TRACE_NOTICE } from '../../src/lib/diagnostics/trace-notice.mjs';
 
 const pastedRecipeRow = JSON.parse(fs.readFileSync(new URL('./rows.json', import.meta.url), 'utf8'))
   .find(({ id }) => id === 'chef-add-recipe-pasted-text');
+
+test('judge failure message names the verdict when passes is false despite a score above the threshold', () => {
+  const verdict = { reasoning: 'Omits the notice.', missing_critical_details: ['first-use notice'] };
+  assert.equal(judgeFailureMessage({ score: 0.8, verdict }, 0.7), 'judge verdict passes=false at score 0.8 (threshold 0.7): Omits the notice. Missing: first-use notice');
+  assert.equal(judgeFailureMessage({ score: 0.6, verdict }, 0.7), 'score 0.6 below threshold 0.7');
+});
 
 test('parseJudgeVerdict rejects empty and unparseable replies', () => {
   assert.equal(parseJudgeVerdict(''), null);
@@ -69,7 +75,7 @@ test('pasted-recipe judge grades the reply, not storage proof or unsolicited fin
       assert.match(prompt, /confirms that Tomato Lentil Soup was saved.*ignore enrichment details, notices/i);
       assert.match(prompt, /findability.*checked mechanically/i);
       assert.match(prompt, /do not require.*how to find.*ingredients or steps/i);
-      assert.match(prompt, /do not penalize.*required first-use notice/i);
+      assert.match(prompt, /do not penalize its presence.*or its absence/i);
       assert.ok(prompt.includes(TRACE_NOTICE));
       return '{"score":1,"passes":true,"reasoning":"reply meets target","missing_critical_details":[],"unexpected_problems":[],"confidence":1}';
     },

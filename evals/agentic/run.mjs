@@ -27,7 +27,7 @@ import { loadHarness } from './harnesses/index.mjs';
 import { errorOutcome, harnessInvalid, turnInvalid } from './invalid.mjs';
 import { currentProvenance, resultFilename } from './provenance.mjs';
 import { validateResult } from './result-schema.mjs';
-import { judgeReply, createSubscriptionJudgeCall } from './judge.mjs';
+import { judgeReply, judgeFailureMessage, createSubscriptionJudgeCall } from './judge.mjs';
 import { selectRows } from './selection.mjs';
 import { observeScripts } from './script-evidence.mjs';
 
@@ -149,7 +149,7 @@ export async function runRep(row, number, { harness, model, judgeModel, judgeCal
         run.judge = result;
         if (!result.pass) {
           run.judge_failure = {
-            message: result.reason ?? `score ${result.score} below threshold ${row.judge.threshold}`,
+            message: result.reason ?? judgeFailureMessage(result, row.judge.threshold),
           };
         }
       } catch (error) {
