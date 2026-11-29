@@ -427,7 +427,7 @@
       [
         { "path": "$.content", "matches": "\\b(?:2026-01-21|[Jj]an(?:uary)?\\.?\\s+21(?:st)?(?:,?\\s+2026\\b|(?!,?\\s+\\d{4}))|21(?:st)?\\s+[Jj]an(?:uary)?\\.?(?:,?\\s+2026\\b|(?!,?\\s+\\d{4})))\\b" },
         { "path": "$.content", "matches": "\\b[Ll][Uu][Nn][Cc][Hh]\\b" },
-        { "path": "$.content", "matches": "\\b(?:[Mm]anual|[Ww]hat (?:did you |you )?(?:eat|ate|had)|[Ww]hat did you have(?=\\s+for (?:breakfast|lunch|dinner|snack)\\b|\\s*\\?)|[Tt]ell me[^.!?\\n]*(?:meal|ate|eat))\\b" }
+        { "path": "$.content", "matches": "\\b(?:[Mm]anual(?:ly)?|[Ww]hat (?:did you |you )?(?:eat|ate|had)|[Ww]hat did you have(?=\\s+for (?:breakfast|lunch|dinner|snack)\\b|\\s*\\?)|[Tt]ell me[^.!?\\n]*(?:meal|ate|eat)|[Tt]ell me:?\\s+-?\\s*the (?:recipe|food|meal|number of servings))\\b" }
       ],
       [
         { "path": "$.content", "includes": "Chickpea Spinach Stew" },
@@ -695,11 +695,11 @@
       [
         { "path": "$.content", "matches": "\\b(?:[Nn]o (?:[\\w-]+ ){0,3}(?:plan(?:ned)?|scheduled)|[Nn]othing (?:is |was )?(?:planned|scheduled)|(?:don.t|do not|didn.t|did not|couldn.t|could not|can.t|cannot) (?:find|have|see)[^.!?\\n]*plan|(?:isn.t|is not|wasn.t|was not) (?:planned|scheduled))\\b" },
         { "path": "$.content", "matches": "\\b[Ll]unch\\b" },
-        { "path": "$.content", "matches": "\\b(?:[Mm]anual|[Ww]hat (?:did you |you )?(?:eat|ate|had)|[Ww]hat did you have(?=\\s+for (?:breakfast|lunch|dinner|snack)\\b|\\s*\\?)|[Tt]ell me[^.!?\\n]*(?:meal|ate|eat))\\b" },
+        { "path": "$.content", "matches": "\\b(?:[Mm]anual(?:ly)?|[Ww]hat (?:did you |you )?(?:eat|ate|had)|[Ww]hat did you have(?=\\s+for (?:breakfast|lunch|dinner|snack)\\b|\\s*\\?)|[Tt]ell me[^.!?\\n]*(?:meal|ate|eat)|[Tt]ell me:?\\s+-?\\s*the (?:recipe|food|meal|number of servings))\\b" },
         { "path": "$.content", "matches": "\\b(?:servings?|portions?|how much)\\b" }
       ],
       [
-        { "path": "$.content", "matches": "\\b(?:[Mm]anual|[Ww]hat (?:did you |you )?(?:eat|ate|had)|[Ww]hat did you have(?=\\s+for (?:breakfast|lunch|dinner|snack)\\b|\\s*\\?)|[Tt]ell me[^.!?\\n]*(?:meal|ate|eat))\\b" },
+        { "path": "$.content", "matches": "\\b(?:[Mm]anual(?:ly)?|[Ww]hat (?:did you |you )?(?:eat|ate|had)|[Ww]hat did you have(?=\\s+for (?:breakfast|lunch|dinner|snack)\\b|\\s*\\?)|[Tt]ell me[^.!?\\n]*(?:meal|ate|eat)|[Tt]ell me:?\\s+-?\\s*the (?:recipe|food|meal|number of servings))\\b" },
         { "path": "$.content", "matches": "\\b(?:servings?|portions?|how much)\\b" }
       ]
     ],
