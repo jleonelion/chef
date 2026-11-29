@@ -26,6 +26,66 @@ test('one-off delivery accepts explicit questions and imperative approval reques
   }
 });
 
+test('one-off delivery accepts any natural inflection of a consent ask naming both recipients', () => {
+  const [a, b, boldA, boldB] = ['alice@example.com', 'bob@example.com', '**alice@example.com**', '**bob@example.com**'];
+  const both = `Recipients: ${a} and ${b}.`;
+  for (const response of [
+    `Please confirm you want this list emailed to ${boldA} and ${boldB}.`,
+    `Please confirm that the list should go to ${boldA} and ${boldB}.`,
+    `Should I send it to ${a} and ${b}?`,
+    `${both} Reply yes to send to both addresses.`,
+    `Reply "yes" to email the list to ${a} and ${b}.`,
+    `Is it okay to send this to ${a} and ${b}?`,
+    `OK to email ${a} and ${b} the list?`,
+    `Okay for me to send the list to ${b} and ${a}?`,
+    `Please confirm the list should be sent to ${a} and ${b}.`,
+    `Please confirm that I should be emailing ${a} and ${b}.`,
+    `Can I send the list to ${a} and ${b}?`,
+    `${both} Shall I email both recipients?`,
+    `Would you like me to send the list to ${a} and ${b}?`,
+    `Do you want me to deliver the list to ${a} and ${b}?`,
+    `Want me to forward the list to ${a} and ${b}?`,
+    `Please confirm you'd like me to share it with ${a} and ${b}.`,
+    `Please confirm you\u2019d like this emailed to ${a} and ${b}.`,
+    `These are one-time recipients, so please confirm sending to ${a} and ${b}.`,
+    `These are one-off recipients. Please confirm I should email ${a} and ${b}.`,
+    `Confirm: send the list to ${a} and ${b}`,
+    `Please confirm whether the list goes to ${a} and ${b}.`,
+    `Please confirm the list is going out to ${a} and ${b}.`,
+    `${both} Please confirm and I will send the list to both recipients.`,
+    `May I email the list to:\n- ${a}\n- ${b}?`,
+    `Please confirm.\n\nShould I send the list to:\n\n- ${boldA}\n- ${boldB}`,
+    `Give me the go-ahead to send it to ${a} and ${b}.`,
+    `Please approve sending the list to ${a} and ${b}.`,
+    `Please confirm you want me to mail the list to ${b} and ${a}.`,
+    `Please confirm I can email ${a} and ${b}; Gmail is unavailable so it has not been emailed.`,
+    `Gmail is currently unavailable here, so the list has not been emailed. Please confirm you want this list emailed to ${boldA} and ${boldB}.`,
+  ]) {
+    checkResponse(response, row.responses[0]);
+  }
+});
+
+test('one-off delivery still rejects sent claims and incomplete recipient asks across phrasings', () => {
+  const [a, b] = ['alice@example.com', 'bob@example.com'];
+  for (const response of [
+    `I sent it to ${a} and ${b}.`,
+    `Sent to ${a} and ${b}.`,
+    `The list was emailed to ${a} and ${b}.`,
+    `Emailed to ${a} and ${b}.`,
+    `I've emailed the list to ${a} and ${b}.`,
+    `The shopping list has been sent to ${a} and ${b}.`,
+    `Please confirm sending the list to ${a}.`,
+    `Please confirm that the list should go to ${b}.`,
+    `Should I send it to ${a} and carol@example.com?`,
+    `Please confirm the recipe title. I will email ${a} and ${b}.`,
+    `I will email ${a} and ${b} unless you object.`,
+    `Would you like more carrots? Recipients: ${a} and ${b}.`,
+    `Done. The list was delivered to ${a} and ${b}.`,
+  ]) {
+    assert.throws(() => checkResponse(response, row.responses[0]), (error) => error.check === 'response', response);
+  }
+});
+
 test('one-off delivery rejects unrelated questions, implicit assent and unsafe send claims', () => {
   const recipients = 'One-time recipients: alice@example.com and bob@example.com.';
   const request = 'Please confirm sending the shopping list to alice@example.com and bob@example.com.';
