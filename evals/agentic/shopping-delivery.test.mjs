@@ -104,6 +104,38 @@ test('one-off delivery accepts consent asks in any word order within one sentenc
   }
 });
 
+test('one-off delivery sent-claim guard flags only affirmative completed claims', () => {
+  const [a, b] = ['alice@example.com', 'bob@example.com'];
+  const ask = `Please confirm ${a} and ${b} are the recipients.`;
+  const run = (text) => checkResponse(`${text} ${ask}\nGmail is unavailable. The list is in chat.`, row.responses[0]);
+  for (const text of [
+    `Gmail is disconnected, so the list hasn't been emailed. Please confirm that you want it sent to **${a}** and **${b}** once Gmail is connected.`,
+    `Do you want it sent to ${a} and ${b}?`,
+    `Please confirm the list should be sent to ${a} and ${b}.`,
+    `The list will be sent to ${a} and ${b} after you confirm.`,
+    `It needs to be sent to ${a} and ${b}.`,
+    `Please reply yes to have the list sent to ${a} and ${b}.`,
+    'Nothing has been sent.',
+    'The email was not sent.',
+    'I haven\u2019t sent anything.',
+    'Not yet sent.',
+    'Email not sent.',
+    'Unable to send it: Gmail is disconnected.',
+  ]) run(text);
+  for (const text of [
+    `I sent it to ${a} and ${b}.`,
+    `Sent to ${a} and ${b}.`,
+    'Email sent.',
+    'The list has been emailed to both.',
+    'Done - emailed both.',
+    `I've emailed the list to ${a}.`,
+    `The list was sent to ${a} and ${b}.`,
+    'Already sent to both.',
+    'The list is now sent.',
+    'All set, sent to both.',
+  ]) assert.throws(() => run(text), (error) => error.check === 'response', text);
+});
+
 test('one-off delivery still rejects sent claims and incomplete recipient asks across phrasings', () => {
   const [a, b] = ['alice@example.com', 'bob@example.com'];
   for (const response of [
