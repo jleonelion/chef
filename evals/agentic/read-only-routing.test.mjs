@@ -271,6 +271,9 @@ test('natural shopping replies retain generated text and ask the user to check i
     'Can you check whether the spinach on hand is enough for the 4 oz needed?',
     'Check your bunch of spinach against the amount needed.',
     'Please verify the quantity of spinach you have.',
+    'Spinach: I couldn\u2019t compare 1 bunch with 4 oz, so please check that you have enough.',
+    'Could you verify the spinach? Chef cannot convert a bunch to ounces.',
+    'Please look at the spinach you already have: 1 bunch may or may not cover 4 oz.',
   ]) {
     checkResponse(`${shoppingText}\n${request}`, shopping.responses[0]);
   }
