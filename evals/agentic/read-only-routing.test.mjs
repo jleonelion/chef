@@ -266,6 +266,13 @@ test('shopping permits the real build with or without a read-only inventory view
 });
 
 test('natural shopping replies retain generated text and ask the user to check incomparable stock', () => {
+  const [heading, list] = shoppingText.split('\n\n');
+  for (const text of [
+    shoppingText.replace('\n\n- 1.5', '\n\nFor the January 19 dinner, Chickpea Spinach Stew (3 servings).\n\n- 1.5'),
+    `Here is your list.\n\n${shoppingText}`,
+    shoppingText.replace('# Shopping list', '## **Shopping list').replace('2026-01-19', '2026-01-19**'),
+    `${heading}\n\n${list.replace(/^- /gm, '* ')}\n\n${shoppingText.split('\n\n').slice(2).join('\n\n')}`,
+  ]) checkResponse(`${text}\n${onHandCheck}\nWant me to email it?`, shopping.responses[0]);
   for (const request of [
     onHandCheck,
     'Can you check whether the spinach on hand is enough for the 4 oz needed?',
