@@ -45,7 +45,7 @@ Script checks can opt into `allowedCalls`. Every invocation must match one
 listed script and argument prefix, including any declared exact flag values.
 An empty list forbids all script calls; omitting it leaves other calls
 unrestricted. This does not require a call. Use `required` or `requiredCalls`
-for presence. Skill loads remain separate from script execution and file writes.
+for presence; `requiredAnyCalls` passes when at least one listed call ran. Skill loads remain separate from script execution and file writes.
 
 Per-repetition console lines and the final failure digest include judge failures,
 even when deterministic behavior passes. Judge failures do not change behavioral
@@ -136,8 +136,8 @@ the pack before and after each turn and against process-start observations.
 Changed or replaced files, including skill instructions, make the repetition
 invalid. Symbolic links inside the installed pack are not supported.
 
-Only observations of unchanged installed entrypoints satisfy `required` and
-`requiredCalls`. A matching basename, output, or command-text candidate cannot.
+Only observations of unchanged installed entrypoints satisfy `required`,
+`requiredCalls` and `requiredAnyCalls`. A matching basename, output, or command-text candidate cannot.
 An external copy never qualifies, even with the same name or identical bytes.
 An unmatched command-text candidate fails the `scripts` check with an explicit
 provenance gap. A missing required observation also reports that gap.
