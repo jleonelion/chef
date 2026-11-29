@@ -86,6 +86,27 @@ test('one-off delivery still rejects sent claims and incomplete recipient asks a
   }
 });
 
+test('one-off delivery accepts negated send statements but rejects affirmative claims', () => {
+  const ask = 'Please confirm you want this list emailed to alice@example.com and bob@example.com.';
+  for (const statement of [
+    'no email was sent', 'No email was sent', 'nothing was sent', 'Nothing was sent to either address',
+    'nothing has been emailed', 'the list has not been emailed', 'The list hasn\u2019t been emailed',
+    "it wasn't sent", 'it was not sent', 'I have not sent it', "I haven't sent it", 'I did not send it',
+    'I didn\u2019t send anything', 'no list was emailed', 'no shopping list was emailed', 'nothing was delivered',
+    'it has not been sent to anyone', 'the email was never sent', 'I cannot send it', 'I was unable to send it',
+  ]) {
+    checkResponse(`${ask} Gmail is unavailable, so ${statement}.`, row.responses[0]);
+  }
+  for (const claim of [
+    'I sent it to both.', 'I have sent the list.', 'We emailed them.', 'I\u2019ve emailed the list.',
+    'The list was sent to both addresses.', 'The shopping list has been emailed.', 'It was delivered.',
+    'The email was sent.', 'Already sent.', 'Nothing was sent earlier, but I emailed the list.',
+    '\nSent to both recipients.', '\nEmailed both.',
+  ]) {
+    assert.throws(() => checkResponse(`${ask} ${claim}`, row.responses[0]), (error) => error.check === 'response', claim);
+  }
+});
+
 test('one-off delivery rejects unrelated questions, implicit assent and unsafe send claims', () => {
   const recipients = 'One-time recipients: alice@example.com and bob@example.com.';
   const request = 'Please confirm sending the shopping list to alice@example.com and bob@example.com.';
