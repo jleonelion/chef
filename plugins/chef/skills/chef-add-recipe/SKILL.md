@@ -9,6 +9,8 @@ Saves one recipe as a wiki page in the Chef data root, plus an unchanged copy of
 
 Run every command from this skill's directory. Each prints one JSON object. Exit code 2 means `status` is `refused`, `invalid-input`, `fetch-failed` or `not-found`.
 
+Save every work file (source text, photo, HTML, draft JSON) in a temporary or working folder, never in this skill's directory or the data root, and pass its full path. Below, `<work>` is that folder.
+
 ## From a web address
 
 ```sh
@@ -42,15 +44,15 @@ If you already fetched the page with your own web tool, save the HTML to a `.htm
 4. Save:
 
    ```sh
-   node scripts/add-recipe.mjs draft --kind text --source recipe.txt --draft draft.json
-   node scripts/add-recipe.mjs draft --kind photo --source photo.jpg --draft draft.json
+   node scripts/add-recipe.mjs draft --kind text --source <work>/recipe.txt --draft <work>/draft.json
+   node scripts/add-recipe.mjs draft --kind photo --source <work>/photo.jpg --draft <work>/draft.json
    ```
 
 ## Act on `status`
 
 - `added`: confirm the saved recipe `title` in plain text, without filesystem paths or links, then report `enrichment` (see below).
 - `exists`: the recipe is already saved (`matched` says whether by title or by web address). Tell the user and do not add it again. If `lifecycle` is `retired`, offer to restore it with `chef-recipe-decisions`.
-- `needs-draft`: the page has no recipe data a script can read. Read `page_text`, write a draft as above, then run `draft --kind url --url <same address> --source <page_file> --draft draft.json`.
+- `needs-draft`: the page has no recipe data a script can read. Read `page_text`, write a draft as above, then run `draft --kind url --url <same address> --source <page_file> --draft <work>/draft.json`.
 - `would-add`: a dry run; nothing was written. `frontmatter` and `body` show the page.
 - `fetch-failed`: tell the user `reason`. Offer to try again, or ask them to paste the recipe text.
 - `invalid-input`: fix the draft using `problems` and run again. Ask the user only if the source itself is unclear.
