@@ -598,7 +598,7 @@
     ],
     "skills": [],
     "scripts": {
-      "requiredCalls": [{ "script": "scripts/recipe-search.mjs", "args": ["search"] }],
+      "requiredAnyCalls": [{ "script": "scripts/recipe-search.mjs", "args": ["search"] }, { "script": "scripts/meal-planning.mjs", "args": ["plan"] }],
       "allowedCalls": [
         { "script": "scripts/recipe-search.mjs", "args": ["search"] },
         { "script": "scripts/recipe-search.mjs", "args": ["show"] },
