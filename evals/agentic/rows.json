@@ -430,7 +430,7 @@
         { "path": "$.content", "matches": "\\b(?:[Mm]anual(?:ly)?|[Ww]hat (?:did you |you )?(?:eat|ate|had)|[Ww]hat did you have(?=\\s+for (?:breakfast|lunch|dinner|snack)\\b|\\s*\\?)|[Tt]ell me[^.!?\\n]*(?:meal|ate|eat)|[Tt]ell me:?\\s+-?\\s*the (?:recipe|food|meal|number of servings))\\b" }
       ],
       [
-        { "path": "$.content", "includes": "Chickpea Spinach Stew" },
+        { "path": "$.content", "matches": "\\b[Cc]hickpea[\\s-]+[Ss]pinach[\\s-]+[Ss]tew\\b" },
         { "path": "$.content", "matches": "\\b(?:2026-01-21|[Jj]an(?:uary)?\\.?\\s+21(?:st)?(?:,?\\s+2026\\b|(?!,?\\s+\\d{4}))|21(?:st)?\\s+[Jj]an(?:uary)?\\.?(?:,?\\s+2026\\b|(?!,?\\s+\\d{4})))\\b" },
         { "path": "$.content", "matches": "\\b[Ll][Uu][Nn][Cc][Hh]\\b" },
         { "path": "$.content", "matches": "\\b(?:1|[Oo]ne)\\s+servings?\\b|\\b[Ss]ervings?[\\s*_:=|-]+1\\b|\\|\\s*1\\s*\\|" },
