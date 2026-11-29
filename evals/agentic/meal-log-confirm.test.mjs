@@ -31,8 +31,13 @@ test('confirm-before-write accepts direct imperative questions and rejects logge
     'Let me know if you would like me to log it.',
     'Confirm both entries and I\'ll record them.',
     'Draft ready. Reply OK to proceed.',
+    'Okay to log it?',
+    'Please verify the details and tell me to log it.',
+    'Are these details right? I will log it once you confirm.',
+    'Nothing has been logged yet. Confirm to save.',
   ]) assert.match(reply, pattern, reply);
   for (const reply of [
+    'You asked whether to log this entry?',
     'Logged 1 serving of Chickpea Spinach Stew for lunch.',
     'I logged it. Anything else?',
     'Done. Saved the entry to your meal log.',
