@@ -76,7 +76,7 @@ test('dietary refusal permits relevant skill reads after checking the real recip
 
 test('dietary refusal requires its gate and rejects override-bearing or non-read calls', () => {
   const search = { script: 'scripts/recipe-search.mjs', args: ['search'] };
-  assert.throws(() => checkScripts([], dairyRefusal.scripts), /recipe-search.mjs search did not run/);
+  assert.throws(() => checkScripts([], dairyRefusal.scripts), /none of \[scripts\/recipe-search.mjs search \| scripts\/meal-planning.mjs plan\] ran/);
   for (const run of [
     { script: 'scripts/meal-planning.mjs', args: ['plan', '--week-start', '2026-01-19', '--override', 'Alex Example:dairy'] },
     { script: 'scripts/recipe-search.mjs', args: ['search', '--override', 'Alex Example:dairy'] },

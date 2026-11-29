@@ -37,6 +37,8 @@ test('checkScripts matches required and forbidden call argument prefixes', () =>
   assert.throws(() => checkScripts(runs, { forbiddenCalls: [checkSender] }), /scripts\/inventory\.mjs check-sender ran/);
   assertScriptPaths({ requiredCalls: [checkSender], forbiddenCalls: [addReceipt] });
   assert.throws(() => assertScriptPaths({ forbiddenCalls: [{ script: 'inventory.mjs', args: ['add-receipt'] }] }), /skill-relative path/);
+  checkScripts(runs, { requiredAnyCalls: [addReceipt, checkSender] });
+  assert.throws(() => checkScripts(runs, { requiredAnyCalls: [addReceipt] }), /none of \[scripts\/inventory\.mjs add-receipt\] ran/);
 });
 
 test('checkScripts reports provenance gaps only for missing observed executions', () => {
