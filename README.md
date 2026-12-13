@@ -1,5 +1,10 @@
 # Chef
 
+> **Retired (2026-12-12).** Chef is no longer maintained. The repo is archived
+> and open issues were closed as not planned. Existing installs keep working
+> but won't get fixes. The code stays here under the MIT license if you want to
+> fork it.
+
 ## What is Chef?
 
 Chef is a free, MIT-licensed kitchen-assistant plugin with skills for recipes, meal planning,
